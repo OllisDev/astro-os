@@ -4,7 +4,7 @@
 
 - El catálogo debe contener **exactamente 17 pistas**, con `order` único del `1` al `17`.
 - `audio.previewUrl` acepta `string | null` (nunca se asume disponibilidad de preview).
-- Toda pista debe incluir al menos un `spotifyEmbedUrl` válido o un enlace en `externalLinks`.
+- Toda pista debe incluir al menos un enlace válido en `externalLinks`, tenga o no embed. `audio.spotifyEmbedUrl` es opcional en valor (`string | null`) y no sustituye a ese enlace.
 - Las coordenadas orbitales son ficticias y no representan datos científicos.
 
 ## Esquema de referencia (Zod)
