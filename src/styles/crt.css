@@ -1,0 +1,105 @@
+/* Subconjunto latino. Licencia en public/fonts/rubik-glitch-OFL.txt */
+@font-face {
+  font-family: "Rubik Glitch";
+  src: url("/fonts/rubik-glitch-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --crt-bg: #050806;
+  --crt-surface: #0b140f;
+  --crt-text: #8ef5b3;
+  --crt-text-soft: #6fb98a;
+  --crt-border: rgb(142 245 179 / 25%);
+  --crt-tint: rgb(142 245 179 / 10%);
+  /* Solo para avisos y errores. */
+  --crt-alert: #ffb74a;
+
+  --font-display: "Rubik Glitch", "Syne", "Impact", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crt-bg);
+  color: var(--crt-text);
+  font: 1rem/1.5 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  /* Rubik Glitch e Impact no tienen negrita: se evita que el navegador la simule. */
+  font-synthesis-weight: none;
+}
+
+button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--crt-border);
+  background: var(--crt-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--crt-text);
+}
+
+button:active {
+  background: var(--crt-text);
+  color: var(--crt-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--crt-text);
+  outline-offset: 2px;
+}
+
+.crt {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Capas CRT: solo existen fuera del Modo Limpio y nunca capturan el ratón. */
+.crt[data-clean-mode="false"]::before,
+.crt[data-clean-mode="false"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.crt[data-clean-mode="false"]::before {
+  background: repeating-linear-gradient(
+    transparent 0 2px,
+    rgb(0 0 0 / 18%) 2px 4px
+  );
+}
+
+/* Barrido: la única animación continua, y solo mueve transform. */
+.crt[data-clean-mode="false"]::after {
+  bottom: auto;
+  height: 20vh;
+  background: linear-gradient(transparent, rgb(142 245 179 / 5%), transparent);
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crt[data-clean-mode="false"]::after {
+    animation: crt-sweep 8s linear infinite;
+  }
+}
+
+@keyframes crt-sweep {
+  to {
+    transform: translateY(100vh);
+  }
+}

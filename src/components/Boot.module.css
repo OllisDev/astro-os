@@ -1,0 +1,52 @@
+.boot {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
+}
+
+.emblem {
+  position: absolute;
+  right: -12vmin;
+  bottom: -18vmin;
+  width: 95vmin;
+  color: var(--crt-border);
+}
+
+.title {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 14vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.log {
+  position: relative;
+}
+
+.line {
+  margin: 0 0 0.5rem;
+}
+
+.skip {
+  position: relative;
+  justify-self: start;
+}
+
+/* Animación finita: solo si no hay Modo Limpio ni reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-clean-mode="false"]) .line {
+    animation: appear 1ms linear both;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
