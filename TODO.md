@@ -7,8 +7,8 @@ Regla: completar **una tarea a la vez** y marcar `[x]` solo tras verificar su cr
 
 ## Hito 1 — Instalación y base del proyecto
 
-- [ ] **1.1** Inicializar proyecto en ruta Linux de WSL2 con React + TypeScript estricto (`strict: true`) + Vite.
-- [ ] **1.2** Instalar y configurar `zod` y `vitest`, verificando los scripts `typecheck`, `test` y `build` en `package.json`.
+- [x] **1.1** Inicializar proyecto en ruta Linux de WSL2 con React + TypeScript estricto (`strict: true`) + Vite.
+- [x] **1.2** Instalar y configurar `zod` y `vitest`, verificando los scripts `typecheck`, `test` y `build` en `package.json`.
 - **Criterio de verificación del Hito 1:** `npm run typecheck`, `npm run test` y `npm run build` ejecutan sin errores sobre una plantilla base.
 
 ---
