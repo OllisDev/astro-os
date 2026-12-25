@@ -8,11 +8,13 @@ La fuente de verdad del proyecto es `docs/spec.md` junto con `docs/contracts/`. 
 - **No _vibe-coding_:** no generes módulos enteros sin plan previo ni inventes arquitectura fuera de `docs/contracts/`.
 - **Una tarea acotada por iteración:** trabaja solo sobre el ítem activo de `TODO.md`.
 - **Contratos inmutables en implementación:** ningún agente implementador puede modificar `docs/spec.md` ni `docs/contracts/` sin aprobación explícita del usuario.
+- **Dirección visual deliberada:** el estilo CRT/retro no equivale a _placeholders_ ASCII planos; los ajustes estéticos (paleta verde/negro, tipografía, jerarquía) deben seguir `docs/contracts/ui-a11y-contract.md`.
 - **Audio y licencias:** prohibido añadir archivos `.mp3`/`.wav`/`.m4a` del álbum al repositorio o a la imagen Docker. El flujo normal asume `previewUrl: string | null` con _fallback_ a _embed_ oficial o enlaces externos.
 
 ## 2. Stack cerrado
 
 - **Frontend:** React + TypeScript estricto (`strict: true`) + Vite + CSS nativo / CSS Modules.
+- **Tipografía:** _display_ retro/inspirada en _Astroworld_ con _fallback_ seguro (sin depender de fuentes propietarias sin licencia) combinada con monoespaciada tabular para telemetría.
 - **Render:** SVG para el mapa orbital 2D y DOM/CSS para el escritorio retro, barra de tareas y panel CRT. Prohibido WebGL / Three.js.
 - **Validación:** Zod (`TracksCatalogSchema` para `tracks.json`).
 - **Tests:** Vitest.
@@ -27,7 +29,7 @@ docs/
   contracts/
     track-schema.md
     player-state-contract.md
-    ui-a11y-contract.md
+    ui-ally-contract.md
     docker-runtime-contract.md
 src/
   data/          # tracks.json + validación Zod
