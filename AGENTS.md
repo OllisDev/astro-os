@@ -29,7 +29,7 @@ docs/
   contracts/
     track-schema.md
     player-state-contract.md
-    ui-ally-contract.md
+    ui-a11y-contract.md
     docker-runtime-contract.md
 src/
   data/          # tracks.json + validación Zod
