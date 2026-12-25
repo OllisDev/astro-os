@@ -1,0 +1,478 @@
+[
+  {
+    "id": "stargazing",
+    "order": 1,
+    "title": "STARGAZING",
+    "durationMs": 270714,
+    "orbit": {
+      "radius": 80,
+      "speed": 1.2,
+      "angleOffsetDeg": 0.0,
+      "color": "#f4a259",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/7wBJfHzpfI3032CSD7CE2m",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/7wBJfHzpfI3032CSD7CE2m"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "ALFA-01",
+      "coordinates": "X:273 Y:411 Z:17",
+      "notes": "Baliza de entrada al sistema. Señal estable."
+    }
+  },
+  {
+    "id": "carousel",
+    "order": 2,
+    "title": "CAROUSEL",
+    "durationMs": 180182,
+    "orbit": {
+      "radius": 105,
+      "speed": 1.14,
+      "angleOffsetDeg": 137.5,
+      "color": "#e76f51",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/7KZ5MMVgBVox9ycroB2UrI",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/7KZ5MMVgBVox9ycroB2UrI"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "BETA-02",
+      "coordinates": "X:446 Y:722 Z:24",
+      "notes": "Rotación constante detectada en la superficie."
+    }
+  },
+  {
+    "id": "sicko-mode",
+    "order": 3,
+    "title": "SICKO MODE",
+    "durationMs": 312820,
+    "orbit": {
+      "radius": 130,
+      "speed": 1.08,
+      "angleOffsetDeg": 275.0,
+      "color": "#ffd166",
+      "hasRings": true
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/2xLMifQCjDGFmkHkpNLD9h",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/2xLMifQCjDGFmkHkpNLD9h"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "GAMMA-03",
+      "coordinates": "X:619 Y:133 Z:31",
+      "notes": "Tres cambios bruscos de gravedad registrados."
+    }
+  },
+  {
+    "id": "rip-screw",
+    "order": 4,
+    "title": "R.I.P. SCREW",
+    "durationMs": 185610,
+    "orbit": {
+      "radius": 155,
+      "speed": 1.02,
+      "angleOffsetDeg": 52.5,
+      "color": "#8d99ae",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/4SZepBIPDRwPaHIjAKwRDb",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/4SZepBIPDRwPaHIjAKwRDb"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "DELTA-04",
+      "coordinates": "X:792 Y:444 Z:38",
+      "notes": "Atmósfera densa: las señales llegan ralentizadas."
+    }
+  },
+  {
+    "id": "stop-trying-to-be-god",
+    "order": 5,
+    "title": "STOP TRYING TO BE GOD",
+    "durationMs": 338438,
+    "orbit": {
+      "radius": 180,
+      "speed": 0.96,
+      "angleOffsetDeg": 190.0,
+      "color": "#c77dff",
+      "hasRings": true
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/1xYpVRspgaLxdJLOTQkTjg",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/1xYpVRspgaLxdJLOTQkTjg"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "EPSILON-05",
+      "coordinates": "X:965 Y:755 Z:45",
+      "notes": "Anillos amplios con resonancia armónica."
+    }
+  },
+  {
+    "id": "no-bystanders",
+    "order": 6,
+    "title": "NO BYSTANDERS",
+    "durationMs": 218283,
+    "orbit": {
+      "radius": 205,
+      "speed": 0.9,
+      "angleOffsetDeg": 327.5,
+      "color": "#06d6a0",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/6OaVWaGfhXn70ZJfdVcabn",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/6OaVWaGfhXn70ZJfdVcabn"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "ZETA-06",
+      "coordinates": "X:238 Y:166 Z:52",
+      "notes": "Zona restringida: actividad sísmica elevada."
+    }
+  },
+  {
+    "id": "skeletons",
+    "order": 7,
+    "title": "SKELETONS",
+    "durationMs": 145588,
+    "orbit": {
+      "radius": 230,
+      "speed": 0.84,
+      "angleOffsetDeg": 105.0,
+      "color": "#e9ecef",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/6NMtzpDQBTOfJwMzgMX0zl",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/6NMtzpDQBTOfJwMzgMX0zl"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "ETA-07",
+      "coordinates": "X:411 Y:477 Z:59",
+      "notes": "Restos fósiles detectados bajo la corteza."
+    }
+  },
+  {
+    "id": "wake-up",
+    "order": 8,
+    "title": "WAKE UP",
+    "durationMs": 231963,
+    "orbit": {
+      "radius": 255,
+      "speed": 0.78,
+      "angleOffsetDeg": 242.5,
+      "color": "#ff9f1c",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/20MuVazoNMv6xjKPnRFOxG",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/20MuVazoNMv6xjKPnRFOxG"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "THETA-08",
+      "coordinates": "X:584 Y:788 Z:66",
+      "notes": "Ciclo día/noche muy corto. Amanecer inminente."
+    }
+  },
+  {
+    "id": "5-percent-tint",
+    "order": 9,
+    "title": "5% TINT",
+    "durationMs": 196138,
+    "orbit": {
+      "radius": 280,
+      "speed": 0.72,
+      "angleOffsetDeg": 20.0,
+      "color": "#90be6d",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/11kDth1aKUEUMq9r1pqyds",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/11kDth1aKUEUMq9r1pqyds"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "IOTA-09",
+      "coordinates": "X:757 Y:199 Z:73",
+      "notes": "Visibilidad reducida por filtro atmosférico."
+    }
+  },
+  {
+    "id": "nc-17",
+    "order": 10,
+    "title": "NC-17",
+    "durationMs": 156885,
+    "orbit": {
+      "radius": 305,
+      "speed": 0.66,
+      "angleOffsetDeg": 157.5,
+      "color": "#ef476f",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/6BJbOXDlgVAXSaq6wYFYT2",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/6BJbOXDlgVAXSaq6wYFYT2"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "KAPPA-10",
+      "coordinates": "X:930 Y:510 Z:80",
+      "notes": "Acceso limitado a tripulación autorizada."
+    }
+  },
+  {
+    "id": "astrothunder",
+    "order": 11,
+    "title": "ASTROTHUNDER",
+    "durationMs": 142969,
+    "orbit": {
+      "radius": 330,
+      "speed": 0.6,
+      "angleOffsetDeg": 295.0,
+      "color": "#4cc9f0",
+      "hasRings": true
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/4MXhiYIRDMGAuvZc5IFTwC",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/4MXhiYIRDMGAuvZc5IFTwC"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "LAMBDA-11",
+      "coordinates": "X:203 Y:821 Z:87",
+      "notes": "Tormentas eléctricas de baja frecuencia."
+    }
+  },
+  {
+    "id": "yosemite",
+    "order": 12,
+    "title": "YOSEMITE",
+    "durationMs": 150043,
+    "orbit": {
+      "radius": 355,
+      "speed": 0.54,
+      "angleOffsetDeg": 72.5,
+      "color": "#52b788",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/7lAK3oHbfEnvUQWosrMMpR",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/7lAK3oHbfEnvUQWosrMMpR"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "MU-12",
+      "coordinates": "X:376 Y:232 Z:94",
+      "notes": "Relieve montañoso con valles profundos."
+    }
+  },
+  {
+    "id": "cant-say",
+    "order": 13,
+    "title": "CAN'T SAY",
+    "durationMs": 198408,
+    "orbit": {
+      "radius": 380,
+      "speed": 0.48,
+      "angleOffsetDeg": 210.0,
+      "color": "#f28482",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/27a1mYSG5tYg7dmEjWBcmL",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/27a1mYSG5tYg7dmEjWBcmL"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "NU-13",
+      "coordinates": "X:549 Y:543 Z:11",
+      "notes": "Transmisión cifrada. Origen sin confirmar."
+    }
+  },
+  {
+    "id": "who-what",
+    "order": 14,
+    "title": "WHO? WHAT!",
+    "durationMs": 176720,
+    "orbit": {
+      "radius": 405,
+      "speed": 0.42,
+      "angleOffsetDeg": 347.5,
+      "color": "#f9c74f",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/4KYS9GK68yeuUJ8vJfPxrq",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/4KYS9GK68yeuUJ8vJfPxrq"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "XI-14",
+      "coordinates": "X:722 Y:854 Z:18",
+      "notes": "Eco doble en el canal de respuesta."
+    }
+  },
+  {
+    "id": "butterfly-effect",
+    "order": 15,
+    "title": "BUTTERFLY EFFECT",
+    "durationMs": 190557,
+    "orbit": {
+      "radius": 430,
+      "speed": 0.36,
+      "angleOffsetDeg": 125.0,
+      "color": "#b388eb",
+      "hasRings": true
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/2cYqizR4lgvp4Qu6IQ3qGN",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/2cYqizR4lgvp4Qu6IQ3qGN"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "OMICRON-15",
+      "coordinates": "X:895 Y:265 Z:25",
+      "notes": "Pequeñas variaciones alteran toda la órbita."
+    }
+  },
+  {
+    "id": "houstonfornication",
+    "order": 16,
+    "title": "HOUSTONFORNICATION",
+    "durationMs": 217828,
+    "orbit": {
+      "radius": 455,
+      "speed": 0.3,
+      "angleOffsetDeg": 262.5,
+      "color": "#ff6b35",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/58TaFP5j5i9swOf584yon2",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/58TaFP5j5i9swOf584yon2"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "PI-16",
+      "coordinates": "X:168 Y:576 Z:32",
+      "notes": "Temperatura superficial alta y cielo despejado."
+    }
+  },
+  {
+    "id": "coffee-bean",
+    "order": 17,
+    "title": "COFFEE BEAN",
+    "durationMs": 209115,
+    "orbit": {
+      "radius": 480,
+      "speed": 0.24,
+      "angleOffsetDeg": 40.0,
+      "color": "#b08968",
+      "hasRings": false
+    },
+    "audio": {
+      "previewUrl": null,
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/6vnfObZ4Ys70SBAtti1xZ9",
+      "externalLinks": [
+        {
+          "provider": "spotify",
+          "url": "https://open.spotify.com/track/6vnfObZ4Ys70SBAtti1xZ9"
+        }
+      ]
+    },
+    "telemetry": {
+      "sector": "RHO-17",
+      "coordinates": "X:341 Y:887 Z:39",
+      "notes": "Última baliza del sistema. Fin del recorrido."
+    }
+  }
+]

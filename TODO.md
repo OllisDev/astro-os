@@ -15,8 +15,8 @@ Regla: completar **una tarea a la vez** y marcar `[x]` solo tras verificar su cr
 
 ## Hito 2 — Base de datos, validación y escritorio retro
 
-- [ ] **2.1** Crear `src/data/tracks.json` con las 17 pistas de _Astroworld_, `order` único (1–17) y `previewUrl: string | null` + _fallback_ de enlace/embed.
-- [ ] **2.2** Implementar `src/data/tracks.schema.ts` con `TracksCatalogSchema` (Zod) y cargador con fallo explícito si no cumple el contrato.
+- [x] **2.1** Crear `src/data/tracks.json` con las 17 pistas de _Astroworld_, `order` único (1–17) y `previewUrl: string | null` + _fallback_ de enlace/embed.
+- [x] **2.2** Implementar `src/data/tracks.schema.ts` con `TracksCatalogSchema` (Zod) y cargador con fallo explícito si no cumple el contrato.
 - [ ] **2.3** Construir `Boot` (con salto por tecla/botón), `Desktop` (barra de tareas y carpetas) y vistas básicas de carpeta con estado vacío controlado.
 - [ ] **2.4** Añadir estilos CRT base y conmutador de **Modo Limpio** respetando `prefers-reduced-motion` (`ui-a11y-contract.md`).
 - **Criterio de verificación del Hito 2:** `npm run typecheck` en verde, test de Zod rechazando catálogos inválidos (distinto de 17 pistas o `order` duplicado), y `Boot -> Desktop -> Folder` navegable con teclado.
