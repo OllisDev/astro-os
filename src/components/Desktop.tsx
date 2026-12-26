@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Track } from "../data/tracks.schema";
+import { usePlayer } from "../state/usePlayer";
+import { AudioPlayer } from "./AudioPlayer";
 import { Folder } from "./Folder";
 import { FOLDERS } from "./folders";
 import { Icon, ParkEmblem, type IconName } from "./icons";
+import { Notice } from "./Notice";
 import { OrbitalMap } from "./OrbitalMap";
 import { Panel } from "./Panel";
 import { Telemetry } from "./Telemetry";
@@ -18,6 +21,8 @@ interface Launcher {
 const MAP: Launcher = { id: "orbital-map", name: "Mapa Orbital 2D", icon: "orbit" };
 const LAUNCHERS: Launcher[] = [MAP, ...FOLDERS];
 
+const NO_TRACKS: Track[] = [];
+
 interface DesktopProps {
   /** null si el catálogo no superó la validación: el mapa queda inactivo. */
   tracks: Track[] | null;
@@ -27,14 +32,13 @@ interface DesktopProps {
 
 export function Desktop({ tracks, cleanMode, onToggleCleanMode }: DesktopProps) {
   const [openId, setOpenId] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const player = usePlayer(tracks ?? NO_TRACKS);
   const mainRef = useRef<HTMLElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
   const openLauncher = LAUNCHERS.find((launcher) => launcher.id === openId);
   const openFolder = FOLDERS.find((folder) => folder.id === openId);
   const mapTracks = openId === MAP.id ? tracks : null;
-  const selectedTrack = tracks?.find((track) => track.id === selectedId) ?? null;
   const isDisabled = (launcher: Launcher) => launcher === MAP && !tracks;
 
   // El botón de salto desaparece con Boot: sin esto el foco se perdería.
@@ -84,21 +88,14 @@ export function Desktop({ tracks, cleanMode, onToggleCleanMode }: DesktopProps) 
         </ul>
         <div className={styles.stage}>
           {!mapTracks && <ParkEmblem className={styles.emblem} />}
-          <div role="status">
-            {notice && (
-              <p className={styles.notice}>
-                <Icon name="alert" className={styles.noticeIcon} />
-                {notice}
-              </p>
-            )}
-          </div>
+          <Notice message={notice} />
           {openFolder && <Folder folder={openFolder} onClose={closeWindow} />}
           {mapTracks && (
             <Window title={MAP.name} onClose={closeWindow} wide>
               <OrbitalMap
                 tracks={mapTracks}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
+                selectedId={player.state.selectedTrackId}
+                onSelect={player.select}
                 cleanMode={cleanMode}
               />
             </Window>
@@ -106,7 +103,7 @@ export function Desktop({ tracks, cleanMode, onToggleCleanMode }: DesktopProps) 
         </div>
       </main>
 
-      <aside className={styles.status} aria-label="Estado y telemetría">
+      <aside className={styles.status} aria-label="Estado, telemetría y reproductor">
         <Panel
           title="Estado del sistema"
           rows={[
@@ -115,7 +112,12 @@ export function Desktop({ tracks, cleanMode, onToggleCleanMode }: DesktopProps) 
             ["Elementos", openFolder?.items.length ?? mapTracks?.length ?? "--"],
           ]}
         />
-        <Telemetry track={selectedTrack} total={tracks?.length ?? 0} />
+        <Telemetry
+          track={player.track}
+          total={tracks?.length ?? 0}
+          state={player.state}
+        />
+        <AudioPlayer player={player} hasTracks={tracks !== null} />
       </aside>
 
       <footer className={styles.taskbar} aria-label="Barra de tareas">

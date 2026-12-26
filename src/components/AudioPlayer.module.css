@@ -1,0 +1,72 @@
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.secondary {
+  display: flex;
+  margin-top: 0.5rem;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem;
+}
+
+.main {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+}
+
+.control[aria-disabled="true"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--crt-text-soft);
+  cursor: not-allowed;
+}
+
+.time {
+  margin: 0.5rem 0 0;
+}
+
+/* Por encima de las capas CRT (z-index 1): las scanlines no cruzan el embed. */
+.frame {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--crt-border);
+  background: var(--crt-surface);
+}
+
+/* El embed no declara tema oscuro: sin esto se pintaría un fondo blanco. */
+.embed {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
+  color-scheme: light;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: inherit;
+}

@@ -1,6 +1,16 @@
 import type { ReactNode } from "react";
 
-export type IconName = "orbit" | "folder" | "trash" | "alert";
+export type IconName =
+  | "orbit"
+  | "folder"
+  | "trash"
+  | "alert"
+  | "play"
+  | "pause"
+  | "stop"
+  | "previous"
+  | "next"
+  | "embed";
 
 const SHAPES: Record<IconName, ReactNode> = {
   orbit: (
@@ -28,6 +38,12 @@ const SHAPES: Record<IconName, ReactNode> = {
       <path d="M24 18v12M24 34v3" />
     </>
   ),
+  play: <path d="M12 6v36l28-18z" fill="currentColor" />,
+  pause: <path d="M11 7h9v34h-9zM28 7h9v34h-9z" fill="currentColor" />,
+  stop: <path d="M9 9h30v30H9z" fill="currentColor" />,
+  previous: <path d="M40 8v32L16 24zM8 8h5v32H8z" fill="currentColor" />,
+  next: <path d="M8 8v32l24-16zM35 8h5v32h-5z" fill="currentColor" />,
+  embed: <path d="M5 8h38v32H5zM5 17h38M19 22v13l11-6.5z" />,
 };
 
 /** Icono decorativo: el texto accesible lo aporta siempre quien lo usa. */

@@ -38,7 +38,8 @@ describe('Desktop', () => {
     const html = renderToString(
       <Desktop tracks={catalog} cleanMode={false} onToggleCleanMode={noop} />,
     );
-    expect(html.includes('aria-disabled="true"')).toBe(disabled);
+    const launchers = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    expect(launchers.includes('aria-disabled="true"')).toBe(disabled);
     expect(html).not.toMatch(/<button[^>]* disabled/);
   });
 });

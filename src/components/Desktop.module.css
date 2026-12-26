@@ -137,22 +137,18 @@
   background: var(--crt-surface);
 }
 
-.notice {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  max-width: 44rem;
-  margin: 0 0 1rem;
-  padding: 0.75rem;
-  border: 1px solid var(--crt-alert);
-  background: var(--crt-surface);
-  color: var(--crt-alert);
+.status > * + * {
+  border-top: 1px solid var(--crt-border);
 }
 
-.noticeIcon {
-  flex: none;
-  width: 1.5rem;
+/* En pantallas bajas se desplaza el panel, no el mapa ni la barra de tareas. */
+@media (min-width: 60.01rem) {
+  .status {
+    contain: size;
+    overflow-y: auto;
+    scrollbar-color: var(--crt-border) transparent;
+    scrollbar-width: thin;
+  }
 }
 
 .taskbar {

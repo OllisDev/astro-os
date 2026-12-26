@@ -34,9 +34,9 @@ Regla: completar **una tarea a la vez** y marcar `[x]` solo tras verificar su cr
 
 ## Hito 4 — Reproductor desacoplado y resiliencia de audio
 
-- [ ] **4.1** Implementar la máquina de estados del reproductor (`player-state-contract.md`) garantizando limpieza de `<audio>` previo al cambiar de pista (`SELECT_TRACK`).
-- [ ] **4.2** Integrar reproducción de _preview_ en `<audio>` HTML5 cuando exista `previewUrl` válida y transiciones a `playing_preview` / `paused` / `error`.
-- [ ] **4.3** Implementar `AudioPlayer` con _fallback_ automático a _embed_ oficial o enlaces externos cuando `previewUrl` sea `null` o falle el `iframe`, manteniendo intacto el mapa orbital.
+- [x] **4.1** Implementar la máquina de estados del reproductor (`player-state-contract.md`) garantizando limpieza de `<audio>` previo al cambiar de pista (`SELECT_TRACK`).
+- [x] **4.2** Integrar reproducción de _preview_ en `<audio>` HTML5 cuando exista `previewUrl` válida y transiciones a `playing_preview` / `paused` / `error`.
+- [x] **4.3** Implementar `AudioPlayer` con _fallback_ automático a _embed_ oficial o enlaces externos cuando `previewUrl` sea `null` o falle el `iframe`, manteniendo intacto el mapa orbital.
 - **Criterio de verificación del Hito 4:** tests en Vitest cubriendo `previewUrl: null`, fallo de carga y cambio de pista sin fugas de estado; cero archivos `.mp3`/`.wav`/`.m4a` en el repo.
 
 ---

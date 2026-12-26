@@ -39,7 +39,7 @@ function press(key: string) {
 
 function button(name: string): HTMLButtonElement {
   const found = [...container.querySelectorAll('button')].find(
-    (element) => element.textContent === name,
+    (element) => (element.getAttribute('aria-label') ?? element.textContent) === name,
   );
   if (!found) throw new Error(`No hay ningún botón "${name}"`);
   return found;
@@ -113,10 +113,16 @@ describe('Escritorio y carpetas', () => {
 
   test('todos los controles son enfocables y siguen el orden visual', () => {
     const buttons = [...container.querySelectorAll('button')];
-    expect(buttons.map((element) => element.textContent)).toEqual([
+    expect(
+      buttons.map((element) => element.getAttribute('aria-label') ?? element.textContent),
+    ).toEqual([
       'Mapa Orbital 2D',
       'Documentos',
       'Papelera',
+      'Anterior',
+      'Reproducir',
+      'Detener',
+      'Siguiente',
       'Modo Limpio',
     ]);
     for (const element of buttons) {
@@ -254,7 +260,7 @@ describe('Mapa orbital y telemetría', () => {
       '5:12',
       track.telemetry.sector,
       track.telemetry.coordinates,
-      'En espera',
+      'Embed disponible',
       'No disponible',
     ]) {
       expect(telemetry()).toContain(text);
