@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "r
 import type { Track } from "../data/tracks.schema";
 import { INITIAL_STATE, adjacentTrackId, createPlayerReducer } from "./player";
 
-/** Espera máxima antes de dar por fallida una preview o un embed. */
-export const LOAD_TIMEOUT_MS = 10_000;
+/** Espera máxima antes de dar por fallida una preview. */
+const PREVIEW_TIMEOUT_MS = 10_000;
 
-const PREVIEW_FAILED = "No se pudo cargar la preview.";
+const PREVIEW_FAILED = "La preview ha fallado.";
 
 export interface PlaybackPosition {
   currentMs: number;
@@ -62,7 +62,7 @@ export function usePlayer(tracks: readonly Track[]) {
 
     on("play", () => {
       window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => fail(PREVIEW_FAILED), LOAD_TIMEOUT_MS);
+      timeoutRef.current = window.setTimeout(() => fail(PREVIEW_FAILED), PREVIEW_TIMEOUT_MS);
       dispatch({ type: "PLAY_PREVIEW" });
     });
     on("playing", () => {

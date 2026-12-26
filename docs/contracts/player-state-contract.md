@@ -6,7 +6,7 @@
 - `loading_preview`: solicitando audio en `<audio>` HTML5.
 - `playing_preview`: reproduciendo preview local/remota con control propio.
 - `paused`: preview pausada manteniendo `selectedTrackId`.
-- `embed_fallback`: sin preview o bloqueada; se muestra embed oficial o enlaces externos.
+- `embed_fallback`: sin preview o bloqueada; se muestran los enlaces externos y se ofrece el embed oficial, que solo se carga cuando el usuario lo pide (`OPEN_EMBED_FALLBACK`).
 - `error`: fallo irrecuperable de red/bloqueador con mensaje legible y navegación intacta.
 
 ## Eventos válidos

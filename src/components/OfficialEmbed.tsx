@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
-import { LOAD_TIMEOUT_MS } from "../state/usePlayer";
 import styles from "./AudioPlayer.module.css";
+
+/** Amplio a propósito: el embed es pesado y una conexión lenta no es un fallo. */
+const EMBED_TIMEOUT_MS = 20_000;
 
 const EMBED_FAILED = "El embed oficial no responde. Usa el enlace externo.";
 
@@ -19,7 +21,7 @@ export function OfficialEmbed({ url, title, onFailure }: OfficialEmbedProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => onFailure(EMBED_FAILED), LOAD_TIMEOUT_MS);
+    const timeout = window.setTimeout(() => onFailure(EMBED_FAILED), EMBED_TIMEOUT_MS);
     const onMessage = (event: MessageEvent) => {
       if (event.source === frameRef.current?.contentWindow) window.clearTimeout(timeout);
     };

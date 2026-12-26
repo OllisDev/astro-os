@@ -153,13 +153,22 @@ describe("fallo del embed", () => {
     render();
     openTrack(3);
     activate("Ver embed");
-    act(() => vi.advanceTimersByTime(10_000));
+    act(() => vi.advanceTimersByTime(20_000));
     expect(telemetry()).toContain("Error de audio");
     expect(alerts()).toContain("El embed oficial no responde");
     expect(iframe()).toBeNull();
     expect(links()).toHaveLength(1);
 
     activate("Ver embed");
+    expect(iframe()).not.toBeNull();
+    expect(alerts()).toBe("");
+  });
+
+  test("una carga lenta no cuenta como fallo", () => {
+    render();
+    openTrack(3);
+    activate("Ver embed");
+    act(() => vi.advanceTimersByTime(19_000));
     expect(iframe()).not.toBeNull();
     expect(alerts()).toBe("");
   });
@@ -180,7 +189,7 @@ describe("fallo del embed", () => {
     openTrack(3);
     activate("Ver embed");
     act(() => window.dispatchEvent(new MessageEvent("message", { source: window })));
-    act(() => vi.advanceTimersByTime(10_000));
+    act(() => vi.advanceTimersByTime(20_000));
     expect(telemetry()).toContain("Error de audio");
   });
 
@@ -188,7 +197,7 @@ describe("fallo del embed", () => {
     render();
     openTrack(3);
     activate("Ver embed");
-    act(() => vi.advanceTimersByTime(10_000));
+    act(() => vi.advanceTimersByTime(20_000));
     activate("Siguiente");
     expect(telemetry()).toContain("R.I.P. SCREW");
     expect(alerts()).toBe("");
@@ -289,7 +298,7 @@ describe("con preview", () => {
     failLoading();
     expect(telemetry()).toContain("Embed disponible");
     expect(telemetry()).toContain("PreviewFallida");
-    expect(alerts()).toContain("No se pudo cargar la preview");
+    expect(alerts()).toContain("La preview ha fallado");
     expect(iframe()).toBeNull();
     expect(isDisabled("Ver embed")).toBe(false);
 
