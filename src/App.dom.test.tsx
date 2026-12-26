@@ -280,6 +280,59 @@ describe('Mapa orbital y telemetría', () => {
     expect(mapWindow()).toContain('01 STARGAZING');
   });
 
+  const labels = () =>
+    [...container.querySelectorAll<SVGGElement>('svg [data-active]')].map((label) => ({
+      text: label.textContent,
+      active: label.dataset.active === 'true',
+      placed: label.hasAttribute('transform'),
+    }));
+  const hover = (order: number, type: 'mouseover' | 'mouseout') =>
+    act(() => planets()[order - 1]!.dispatchEvent(new MouseEvent(type, { bubbles: true })));
+
+  test.each([false, true])(
+    'solo llevan etiqueta el planeta activo, el enfocado y el señalado (reduce=%s)',
+    (reduce) => {
+      openMap({ reduce });
+      expect(labels()).toEqual([]);
+      focusPlanet(3);
+      expect(labels()).toEqual([{ text: '03 SICKO MODE', active: false, placed: true }]);
+      press('Enter');
+      expect(labels()).toEqual([{ text: '03 SICKO MODE', active: true, placed: true }]);
+      press('ArrowRight');
+      hover(17, 'mouseover');
+      expect(labels()).toEqual([
+        { text: '03 SICKO MODE', active: true, placed: true },
+        { text: '04 R.I.P. SCREW', active: false, placed: true },
+        { text: '17 COFFEE BEAN', active: false, placed: true },
+      ]);
+      hover(17, 'mouseout');
+      activate('Modo Limpio');
+      expect(labels().map(({ text }) => text)).toEqual(['03 SICKO MODE']);
+    },
+  );
+
+  test('la ruta une las 17 pistas y destaca los tramos de la activa', () => {
+    const routes = () =>
+      [...container.querySelectorAll('svg polyline')].map(
+        (line) => line.getAttribute('points')!.split(' ').filter(Boolean),
+      );
+    openMap({ reduce: true });
+    const [route, active] = routes();
+    expect(route).toHaveLength(17);
+    expect(active).toEqual([]);
+    focusPlanet(3);
+    press('Enter');
+    expect(routes()[1]).toEqual(route!.slice(1, 4));
+    activate('Siguiente');
+    expect(routes()[1]).toEqual(route!.slice(2, 5));
+    focusPlanet(1);
+    press('Enter');
+    expect(routes()[1]).toEqual(route!.slice(0, 2));
+    focusPlanet(17);
+    press('Enter');
+    expect(routes()[1]).toEqual(route!.slice(15));
+  });
+
   test('elegir otra pista sustituye a la anterior', () => {
     openMap();
     focusPlanet(3);
