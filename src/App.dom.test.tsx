@@ -3,6 +3,8 @@ import { StrictMode, act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { App } from './App';
+import tracksJson from './data/tracks.json';
+import * as catalog from './data/tracks.schema';
 
 let root: Root;
 let container: HTMLElement;
@@ -53,7 +55,7 @@ function activate(name: string) {
 }
 
 const mainLabel = () => container.querySelector('main')?.getAttribute('aria-label');
-const folderTitle = () => container.querySelector('#folder-title')?.textContent;
+const windowTitle = () => container.querySelector('#window-title')?.textContent;
 const notice = () => container.querySelector('[role="status"]')?.textContent;
 const cleanMode = () => container.querySelector('.crt')?.getAttribute('data-clean-mode');
 
@@ -69,6 +71,7 @@ afterEach(() => {
   container.remove();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('Boot', () => {
@@ -124,7 +127,7 @@ describe('Escritorio y carpetas', () => {
 
   test('abrir una carpeta la muestra y enfoca su botón de cierre', () => {
     activate('Documentos');
-    expect(folderTitle()).toBe('Documentos');
+    expect(windowTitle()).toBe('Documentos');
     expect(document.activeElement).toBe(button('Cerrar (Esc)'));
     expect(button('Documentos').getAttribute('aria-expanded')).toBe('true');
   });
@@ -135,7 +138,7 @@ describe('Escritorio y carpetas', () => {
   ])('cerrar con %s devuelve el foco al acceso que la abrió', (_name, close) => {
     activate('Papelera');
     close();
-    expect(folderTitle()).toBeUndefined();
+    expect(windowTitle()).toBeUndefined();
     expect(document.activeElement).toBe(button('Papelera'));
   });
 
@@ -143,24 +146,36 @@ describe('Escritorio y carpetas', () => {
     activate('Documentos');
     act(() => button('Modo Limpio').focus());
     press('Escape');
-    expect(folderTitle()).toBeUndefined();
+    expect(windowTitle()).toBeUndefined();
   });
 
   test('abrir otra carpeta sustituye a la actual y actualiza el foco', () => {
     activate('Documentos');
     activate('Papelera');
-    expect(container.querySelectorAll('#folder-title')).toHaveLength(1);
-    expect(folderTitle()).toBe('Papelera');
+    expect(container.querySelectorAll('#window-title')).toHaveLength(1);
+    expect(windowTitle()).toBe('Papelera');
     expect(container.textContent).toContain('La papelera está vacía.');
     expect(document.activeElement).toBe(button('Cerrar (Esc)'));
     press('Escape');
     expect(document.activeElement).toBe(button('Papelera'));
   });
+});
 
-  test('el mapa inactivo muestra un aviso, sin abrir ventana ni perder el foco', () => {
+describe('Catálogo inválido', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(catalog, 'loadTracksCatalog').mockImplementation(() => {
+      throw new Error('tracks.json no cumple el contrato');
+    });
+    renderApp();
+    press('Escape');
+  });
+
+  test('informa en consola y el mapa inactivo avisa sin abrir ventana ni perder el foco', () => {
+    expect(console.error).toHaveBeenCalled();
     activate('Mapa Orbital 2D');
-    expect(notice()).toBe('Mapa orbital no disponible todavía.');
-    expect(folderTitle()).toBeUndefined();
+    expect(notice()).toContain('Mapa orbital no disponible');
+    expect(windowTitle()).toBeUndefined();
     expect(document.activeElement).toBe(button('Mapa Orbital 2D'));
   });
 
@@ -168,6 +183,146 @@ describe('Escritorio y carpetas', () => {
     activate('Mapa Orbital 2D');
     activate('Documentos');
     expect(notice()).toBe('');
+  });
+});
+
+describe('Mapa orbital y telemetría', () => {
+  const planets = () => [...container.querySelectorAll<SVGGElement>('svg [role="button"]')];
+  const positions = () => planets().map((planet) => planet.getAttribute('transform'));
+  const telemetry = () => container.querySelector('[aria-live]')?.textContent;
+  const focusPlanet = (order: number) => act(() => planets()[order - 1]!.focus());
+  const focusedOrder = () => planets().indexOf(document.activeElement as SVGGElement) + 1;
+
+  /** Fotogramas pedidos en dos segundos: 0 si no hay ningún bucle en marcha. */
+  function framesRequested() {
+    const spy = vi.spyOn(globalThis, 'requestAnimationFrame');
+    act(() => vi.advanceTimersByTime(2000));
+    const calls = spy.mock.calls.length;
+    spy.mockRestore();
+    return calls;
+  }
+
+  function openMap(options?: { reduce: boolean }) {
+    renderApp(options);
+    press('Escape');
+    activate('Mapa Orbital 2D');
+  }
+
+  test('muestra los 17 planetas con orden y título, todos alcanzables con Tab', () => {
+    openMap();
+    expect(windowTitle()).toBe('Mapa Orbital 2D');
+    expect(planets().map((planet) => planet.getAttribute('aria-label'))).toEqual(
+      tracksJson.map((track) => `${track.order}. ${track.title}`),
+    );
+    expect(planets().every((planet) => planet.tabIndex === 0)).toBe(true);
+    expect(telemetry()).toContain('Sin pista seleccionada.');
+  });
+
+  test.each([
+    ['ArrowRight', 1, 2],
+    ['ArrowDown', 1, 2],
+    ['ArrowRight', 17, 1],
+    ['ArrowLeft', 2, 1],
+    ['ArrowUp', 2, 1],
+    ['ArrowLeft', 1, 17],
+  ])('%s mueve el foco del planeta %i al %i sin seleccionar', (key, from, to) => {
+    openMap();
+    focusPlanet(from);
+    press(key);
+    expect(focusedOrder()).toBe(to);
+    expect(container.querySelector('svg [aria-pressed="true"]')).toBeNull();
+  });
+
+  test.each([
+    ['Enter', () => press('Enter')],
+    ['Espacio', () => press(' ')],
+    [
+      'clic',
+      () => act(() => planets()[2]!.dispatchEvent(new MouseEvent('click', { bubbles: true }))),
+    ],
+  ])('%s selecciona la pista y actualiza la telemetría', (_name, select) => {
+    openMap();
+    focusPlanet(3);
+    select();
+    expect(planets().filter((planet) => planet.getAttribute('aria-pressed') === 'true')).toEqual([
+      planets()[2],
+    ]);
+    const track = tracksJson[2]!;
+    for (const text of [
+      'SICKO MODE',
+      '03 / 17',
+      '5:12',
+      track.telemetry.sector,
+      track.telemetry.coordinates,
+      'En espera',
+      'No disponible',
+    ]) {
+      expect(telemetry()).toContain(text);
+    }
+  });
+
+  test('la ventana guía al usuario hasta que hay una pista activa', () => {
+    const mapWindow = () => container.querySelector('main section')?.textContent;
+    openMap();
+    focusPlanet(17);
+    expect(mapWindow()).toContain('Elige un planeta');
+    press('Enter');
+    expect(mapWindow()).toContain('Pista activa: 17 — COFFEE BEAN');
+    expect(mapWindow()).not.toContain('Elige un planeta');
+    press('ArrowRight');
+    expect(mapWindow()).toContain('Pista activa: 17 — COFFEE BEAN');
+    expect(mapWindow()).toContain('01 STARGAZING');
+  });
+
+  test('elegir otra pista sustituye a la anterior', () => {
+    openMap();
+    focusPlanet(3);
+    press('Enter');
+    press('ArrowRight');
+    press('Enter');
+    expect(container.querySelectorAll('svg [aria-pressed="true"]')).toHaveLength(1);
+    expect(telemetry()).toContain('R.I.P. SCREW');
+    expect(telemetry()).not.toContain('SICKO MODE');
+  });
+
+  test('cerrar el mapa conserva la telemetría y devuelve el foco', () => {
+    openMap();
+    focusPlanet(3);
+    press('Enter');
+    press('Escape');
+    expect(windowTitle()).toBeUndefined();
+    expect(document.activeElement).toBe(button('Mapa Orbital 2D'));
+    expect(telemetry()).toContain('SICKO MODE');
+  });
+
+  test('las órbitas se mueven y Modo Limpio las congela donde estén', () => {
+    openMap();
+    const start = positions();
+    act(() => vi.advanceTimersByTime(2000));
+    const moved = positions();
+    expect(moved).not.toEqual(start);
+
+    activate('Modo Limpio');
+    const frozen = positions();
+    expect(framesRequested()).toBe(0);
+    expect(positions()).toEqual(frozen);
+    expect(frozen).not.toEqual(start);
+  });
+
+  test('cerrar el mapa detiene su bucle de animación', () => {
+    openMap();
+    expect(framesRequested()).toBeGreaterThan(0);
+    press('Escape');
+    expect(framesRequested()).toBe(0);
+  });
+
+  test('con reduced-motion no se mueven, ni desactivando Modo Limpio', () => {
+    openMap({ reduce: true });
+    activate('Modo Limpio');
+    expect(cleanMode()).toBe('false');
+    const start = positions();
+    act(() => vi.advanceTimersByTime(2000));
+    expect(positions()).toEqual(start);
   });
 });
 

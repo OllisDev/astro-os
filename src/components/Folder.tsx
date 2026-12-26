@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
 import type { FolderData } from "./folders";
+import { Window } from "./Window";
 import styles from "./Folder.module.css";
 
 interface FolderProps {
@@ -8,33 +8,10 @@ interface FolderProps {
 }
 
 export function Folder({ folder, onClose }: FolderProps) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  // Al abrir otra carpeta se reutiliza la ventana, así que el foco vuelve a ella.
-  useEffect(() => {
-    closeRef.current?.focus();
-  }, [folder.id]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
-
   return (
-    <section className={styles.window} aria-labelledby="folder-title">
-      <header className={styles.titleBar}>
-        <h2 id="folder-title" className={styles.title}>
-          {folder.name}
-        </h2>
-        <button ref={closeRef} type="button" onClick={onClose}>
-          Cerrar (Esc)
-        </button>
-      </header>
+    <Window title={folder.name} onClose={onClose}>
       {folder.items.length === 0 ? (
-        <p>{folder.emptyMessage}</p>
+        <p className={styles.empty}>{folder.emptyMessage}</p>
       ) : (
         <ul className={styles.items}>
           {folder.items.map((item) => (
@@ -47,6 +24,6 @@ export function Folder({ folder, onClose }: FolderProps) {
           ))}
         </ul>
       )}
-    </section>
+    </Window>
   );
 }

@@ -4,8 +4,10 @@ import { App } from './App';
 import { Desktop } from './components/Desktop';
 import { Folder } from './components/Folder';
 import { FOLDERS } from './components/folders';
+import { loadTracksCatalog } from './data/tracks.schema';
 
 const noop = () => {};
+const tracks = loadTracksCatalog();
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -20,19 +22,23 @@ describe('App', () => {
 
 describe('Desktop', () => {
   test.each([true, false])('refleja Modo Limpio=%s en aria-pressed', (cleanMode) => {
-    const html = renderToString(<Desktop cleanMode={cleanMode} onToggleCleanMode={noop} />);
+    const html = renderToString(<Desktop tracks={tracks} cleanMode={cleanMode} onToggleCleanMode={noop} />);
     expect(html).toContain(`aria-pressed="${cleanMode}"`);
   });
 
   test('muestra todas las carpetas', () => {
-    const html = renderToString(<Desktop cleanMode={false} onToggleCleanMode={noop} />);
+    const html = renderToString(<Desktop tracks={tracks} cleanMode={false} onToggleCleanMode={noop} />);
     for (const { name } of FOLDERS) expect(html).toContain(name);
   });
 
-  test('marca como inactivos solo los accesos no disponibles, sin sacarlos del Tab', () => {
-    const html = renderToString(<Desktop cleanMode={false} onToggleCleanMode={noop} />);
-    const disabled = FOLDERS.filter((folder) => folder.disabled);
-    expect(html.match(/aria-disabled="true"/g)).toHaveLength(disabled.length);
+  test.each([
+    ['válido', tracks, false],
+    ['inválido', null, true],
+  ])('con catálogo %s el mapa indica si está inactivo, sin sacarlo del Tab', (_name, catalog, disabled) => {
+    const html = renderToString(
+      <Desktop tracks={catalog} cleanMode={false} onToggleCleanMode={noop} />,
+    );
+    expect(html.includes('aria-disabled="true"')).toBe(disabled);
     expect(html).not.toMatch(/<button[^>]* disabled/);
   });
 });

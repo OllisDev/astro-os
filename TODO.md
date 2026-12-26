@@ -25,9 +25,9 @@ Regla: completar **una tarea a la vez** y marcar `[x]` solo tras verificar su cr
 
 ## Hito 3 — Mapa orbital 2D y telemetría
 
-- [ ] **3.1** Implementar `OrbitalMap` en SVG con los 17 nodos, foco visible (`Tab`/`Arrow`) y activación con `Enter`/`Space` o clic.
-- [ ] **3.2** Conectar `Telemetry` para mostrar orden, título, duración, coordenadas ficticias y estado actual en menos de 100 ms tras seleccionar pista.
-- [ ] **3.3** Verificar que `Modo Limpio` y `prefers-reduced-motion: reduce` detienen la animación orbital continua sin errores en consola.
+- [x] **3.1** Implementar `OrbitalMap` en SVG con los 17 nodos, foco visible (`Tab`/`Arrow`) y activación con `Enter`/`Space` o clic.
+- [x] **3.2** Conectar `Telemetry` para mostrar orden, título, duración, coordenadas ficticias y estado actual en menos de 100 ms tras seleccionar pista.
+- [x] **3.3** Verificar que `Modo Limpio` y `prefers-reduced-motion: reduce` detienen la animación orbital continua sin errores en consola.
 - **Criterio de verificación del Hito 3:** `npm run test` en verde (navegación, foco y actualización de telemetría) y `npm run build` sin advertencias críticas.
 
 ---

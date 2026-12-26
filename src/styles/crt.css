@@ -84,7 +84,7 @@ button:active {
   );
 }
 
-/* Barrido: la única animación continua, y solo mueve transform. */
+/* Barrido: animación continua que solo mueve transform. */
 .crt[data-clean-mode="false"]::after {
   bottom: auto;
   height: 20vh;
@@ -96,6 +96,11 @@ button:active {
   .crt[data-clean-mode="false"]::after {
     animation: crt-sweep 8s linear infinite;
   }
+}
+
+/* Un solo bucle activo: el barrido cede su sitio a las órbitas en marcha. */
+.crt[data-clean-mode="false"]:has([data-orbiting="true"])::after {
+  display: none;
 }
 
 @keyframes crt-sweep {

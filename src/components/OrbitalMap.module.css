@@ -1,0 +1,99 @@
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0.75rem 1rem 0;
+}
+
+/* Nombre del planeta enfocado o bajo el cursor. */
+.pointed {
+  min-height: 1lh;
+  color: var(--crt-text-soft);
+}
+
+/* Cabe entero bajo la cabecera y la barra de título, sin desplazar la página. */
+.map {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 20.5rem);
+  min-height: 18rem;
+}
+
+.orbits {
+  fill: none;
+  stroke: var(--crt-border);
+}
+
+.core {
+  fill: var(--crt-border);
+}
+
+.planet {
+  cursor: pointer;
+}
+
+.halo {
+  fill: var(--crt-surface);
+  stroke: none;
+}
+
+.body {
+  fill: var(--crt-surface);
+  stroke: var(--crt-text);
+  stroke-width: 2;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--crt-text);
+  stroke-width: 2;
+}
+
+.order {
+  fill: var(--crt-text);
+  font-size: 30px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.planet:hover .body {
+  stroke-width: 5;
+}
+
+/* Seleccionado: relleno invertido y aro exterior. */
+.planet[aria-pressed="true"] .body {
+  fill: var(--crt-text);
+}
+
+.planet[aria-pressed="true"] .order {
+  fill: var(--crt-bg);
+}
+
+.planet[aria-pressed="true"] .halo {
+  stroke: var(--crt-text);
+  stroke-width: 2;
+}
+
+/* El aro exterior ya lo rodea: el anillo se perdería sobre el relleno. */
+.planet[aria-pressed="true"] .ring {
+  display: none;
+}
+
+/* En unidades del SVG: reducido a un tercio (móvil) aún mide 2px en pantalla. */
+.planet:focus-visible {
+  outline: 6px solid var(--crt-text);
+  outline-offset: 6px;
+}
+
+/* Vertical: la elipse se pone de pie y el alto sale del viewBox. */
+@media (max-width: 40rem) {
+  .caption {
+    flex-direction: column;
+  }
+
+  .map {
+    height: auto;
+    min-height: 0;
+  }
+}

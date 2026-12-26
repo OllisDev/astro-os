@@ -54,6 +54,7 @@ export function ParkEmblem({ className }: { className?: string }) {
     <svg
       className={className}
       viewBox="0 0 400 400"
+      preserveAspectRatio="xMaxYMax"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"

@@ -1,10 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Boot } from './components/Boot';
 import { Desktop } from './components/Desktop';
+import { loadTracksCatalog } from './data/tracks.schema';
+import { REDUCED_MOTION } from './useMediaQuery';
 
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+/** Un catálogo inválido se rechaza entero, pero el escritorio sigue en pie. */
+function readCatalog() {
+  try {
+    return loadTracksCatalog();
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
 
 export function App() {
+  const [tracks] = useState(readCatalog);
   const [booted, setBooted] = useState(false);
   const [cleanMode, setCleanMode] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
   const finishBoot = useCallback(() => setBooted(true), []);
@@ -22,7 +33,11 @@ export function App() {
   return (
     <div className="crt" data-clean-mode={cleanMode}>
       {booted ? (
-        <Desktop cleanMode={cleanMode} onToggleCleanMode={() => setCleanMode((on) => !on)} />
+        <Desktop
+          tracks={tracks}
+          cleanMode={cleanMode}
+          onToggleCleanMode={() => setCleanMode((on) => !on)}
+        />
       ) : (
         <Boot onDone={finishBoot} />
       )}

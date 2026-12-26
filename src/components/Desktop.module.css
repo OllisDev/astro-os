@@ -58,11 +58,14 @@
   overflow: hidden;
 }
 
+/* Entero dentro del escritorio: la barra de tareas no lo recorta. */
 .emblem {
   position: absolute;
-  right: -4rem;
-  bottom: -6rem;
-  width: min(34rem, 100%);
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: calc(100% - 3rem);
+  height: calc(100% - 3rem);
+  max-height: 34rem;
   color: var(--crt-border);
 }
 
@@ -96,8 +99,11 @@
   fill: var(--crt-border);
 }
 
+/* Abierto: barra lateral. El rectángulo completo queda solo para el foco. */
 .launcher[aria-expanded="true"] {
-  border-color: var(--crt-text);
+  border-color: transparent;
+  background: var(--crt-tint);
+  box-shadow: inset 4px 0 var(--crt-text);
 }
 
 .launcher:active {
@@ -126,49 +132,9 @@
 }
 
 .status {
-  display: flex;
-  flex-direction: column;
   grid-area: status;
   border-left: 1px solid var(--crt-border);
   background: var(--crt-surface);
-}
-
-.status section {
-  padding: 1.25rem;
-}
-
-.status section + section {
-  flex: 1;
-  border-top: 1px solid var(--crt-border);
-}
-
-.panelTitle {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
-}
-
-.readout {
-  margin: 0;
-}
-
-.readout div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.25rem 0;
-}
-
-.readout dt,
-.idle {
-  color: var(--crt-text-soft);
-}
-
-.readout dd {
-  margin: 0;
-}
-
-.idle {
-  margin: 0;
 }
 
 .notice {

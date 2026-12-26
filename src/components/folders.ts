@@ -11,20 +11,10 @@ export interface FolderData {
   icon: IconName;
   items: FolderItem[];
   emptyMessage: string;
-  /** Acceso visible y enfocable que todavía no se puede abrir. */
-  disabled?: boolean;
 }
 
-/** Contenido ficticio del escritorio. */
+/** Carpetas con contenido ficticio. */
 export const FOLDERS: FolderData[] = [
-  {
-    id: "orbital-map",
-    name: "Mapa Orbital 2D",
-    icon: "orbit",
-    items: [],
-    emptyMessage: "Mapa orbital no disponible todavía.",
-    disabled: true,
-  },
   {
     id: "documents",
     name: "Documentos",

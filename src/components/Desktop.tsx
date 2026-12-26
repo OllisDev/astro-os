@@ -1,39 +1,60 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Track } from "../data/tracks.schema";
 import { Folder } from "./Folder";
-import { FOLDERS, type FolderData } from "./folders";
-import { Icon, ParkEmblem } from "./icons";
+import { FOLDERS } from "./folders";
+import { Icon, ParkEmblem, type IconName } from "./icons";
+import { OrbitalMap } from "./OrbitalMap";
+import { Panel } from "./Panel";
+import { Telemetry } from "./Telemetry";
+import { Window } from "./Window";
 import styles from "./Desktop.module.css";
 
+interface Launcher {
+  id: string;
+  name: string;
+  icon: IconName;
+}
+
+const MAP: Launcher = { id: "orbital-map", name: "Mapa Orbital 2D", icon: "orbit" };
+const LAUNCHERS: Launcher[] = [MAP, ...FOLDERS];
+
 interface DesktopProps {
+  /** null si el catálogo no superó la validación: el mapa queda inactivo. */
+  tracks: Track[] | null;
   cleanMode: boolean;
   onToggleCleanMode: () => void;
 }
 
-export function Desktop({ cleanMode, onToggleCleanMode }: DesktopProps) {
+export function Desktop({ tracks, cleanMode, onToggleCleanMode }: DesktopProps) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const mainRef = useRef<HTMLElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
+  const openLauncher = LAUNCHERS.find((launcher) => launcher.id === openId);
   const openFolder = FOLDERS.find((folder) => folder.id === openId);
+  const mapTracks = openId === MAP.id ? tracks : null;
+  const selectedTrack = tracks?.find((track) => track.id === selectedId) ?? null;
+  const isDisabled = (launcher: Launcher) => launcher === MAP && !tracks;
 
   // El botón de salto desaparece con Boot: sin esto el foco se perdería.
   useEffect(() => {
     mainRef.current?.focus();
   }, []);
 
-  const closeFolder = useCallback(() => {
+  const closeWindow = useCallback(() => {
     setOpenId(null);
     openerRef.current?.focus();
   }, []);
 
-  const activate = (folder: FolderData, button: HTMLButtonElement) => {
-    if (folder.disabled) {
-      setNotice(folder.emptyMessage);
+  const activate = (launcher: Launcher, button: HTMLButtonElement) => {
+    if (isDisabled(launcher)) {
+      setNotice("Mapa orbital no disponible: el catálogo de pistas no es válido.");
       return;
     }
     setNotice(null);
     openerRef.current = button;
-    setOpenId(folder.id);
+    setOpenId(launcher.id);
   };
 
   return (
@@ -45,24 +66,24 @@ export function Desktop({ cleanMode, onToggleCleanMode }: DesktopProps) {
 
       <main ref={mainRef} tabIndex={-1} className={styles.desktop} aria-label="Escritorio">
         <ul className={styles.icons}>
-          {FOLDERS.map((folder) => (
-            <li key={folder.id}>
+          {LAUNCHERS.map((launcher) => (
+            <li key={launcher.id}>
               {/* aria-disabled y no disabled: debe seguir siendo alcanzable con Tab. */}
               <button
                 type="button"
                 className={styles.launcher}
-                aria-disabled={folder.disabled}
-                aria-expanded={folder.disabled ? undefined : folder.id === openId}
-                onClick={(event) => activate(folder, event.currentTarget)}
+                aria-disabled={isDisabled(launcher) || undefined}
+                aria-expanded={isDisabled(launcher) ? undefined : launcher.id === openId}
+                onClick={(event) => activate(launcher, event.currentTarget)}
               >
-                <Icon name={folder.icon} className={styles.icon} />
-                {folder.name}
+                <Icon name={launcher.icon} className={styles.icon} />
+                {launcher.name}
               </button>
             </li>
           ))}
         </ul>
         <div className={styles.stage}>
-          <ParkEmblem className={styles.emblem} />
+          {!mapTracks && <ParkEmblem className={styles.emblem} />}
           <div role="status">
             {notice && (
               <p className={styles.notice}>
@@ -71,37 +92,35 @@ export function Desktop({ cleanMode, onToggleCleanMode }: DesktopProps) {
               </p>
             )}
           </div>
-          {openFolder && <Folder folder={openFolder} onClose={closeFolder} />}
+          {openFolder && <Folder folder={openFolder} onClose={closeWindow} />}
+          {mapTracks && (
+            <Window title={MAP.name} onClose={closeWindow} wide>
+              <OrbitalMap
+                tracks={mapTracks}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                cleanMode={cleanMode}
+              />
+            </Window>
+          )}
         </div>
       </main>
 
       <aside className={styles.status} aria-label="Estado y telemetría">
-        <section>
-          <h2 className={styles.panelTitle}>Estado del sistema</h2>
-          <dl className={styles.readout}>
-            <div>
-              <dt>Pantalla</dt>
-              <dd>{cleanMode ? "Limpia" : "CRT"}</dd>
-            </div>
-            <div>
-              <dt>Mapa orbital</dt>
-              <dd>Sin señal</dd>
-            </div>
-            <div>
-              <dt>Elementos</dt>
-              <dd>{openFolder ? openFolder.items.length : "--"}</dd>
-            </div>
-          </dl>
-        </section>
-        <section>
-          <h2 className={styles.panelTitle}>Telemetría</h2>
-          <p className={styles.idle}>Sin pista seleccionada.</p>
-        </section>
+        <Panel
+          title="Estado del sistema"
+          rows={[
+            ["Pantalla", cleanMode ? "Limpia" : "CRT"],
+            ["Mapa orbital", tracks ? "En línea" : "Sin señal"],
+            ["Elementos", openFolder?.items.length ?? mapTracks?.length ?? "--"],
+          ]}
+        />
+        <Telemetry track={selectedTrack} total={tracks?.length ?? 0} />
       </aside>
 
       <footer className={styles.taskbar} aria-label="Barra de tareas">
         <span className={styles.path}>
-          /escritorio{openFolder && `/${openFolder.name.toLowerCase()}`}
+          /escritorio{openLauncher && `/${openLauncher.name.toLowerCase().replaceAll(" ", "-")}`}
         </span>
         <button
           type="button"
