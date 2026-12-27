@@ -38,6 +38,10 @@ npm run build       # build de producción en dist/
 
 Los tests cubren la validación del catálogo, la máquina de estados del reproductor, el teclado del escritorio y del mapa, la telemetría, los fallos de preview y embed, y el apagado de efectos.
 
+## Despliegue
+
+Cada push a `main` ejecuta las tres comprobaciones y, si pasan, publica `dist/` en GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)). La primera vez hay que elegir _GitHub Actions_ como origen en _Settings > Pages_ del repositorio.
+
 ## Controles
 
 | Tecla | Acción |
