@@ -25,13 +25,24 @@ interface ControlProps {
   onActivate: () => void;
 }
 
-/** aria-disabled y no disabled: así el foco no se pierde al cambiar de estado. */
-function Control({ icon, label, wide = false, disabled = false, onActivate }: ControlProps) {
+/**
+ * Con una pista elegida se usa solo aria-disabled: así el foco no se pierde al
+ * cambiar de estado. Sin pista no hay foco que perder y se añade disabled.
+ */
+function Control({
+  icon,
+  label,
+  wide = false,
+  disabled = false,
+  hasTrack,
+  onActivate,
+}: ControlProps & { hasTrack: boolean }) {
   return (
     <button
       type="button"
       className={wide ? `${styles.control} ${styles.main}` : styles.control}
       aria-label={label}
+      disabled={disabled && !hasTrack}
       aria-disabled={disabled || undefined}
       title={label}
       onClick={() => {
@@ -68,10 +79,15 @@ interface AudioPlayerProps {
   player: Player;
   /** Falso si no hay catálogo que recorrer. */
   hasTracks: boolean;
+  /** Ventana abierta en el escritorio, o null. */
+  view: string | null;
+  /** Verdadero en el mapa: ahí el embed nunca se atenúa. */
+  isMainView: boolean;
 }
 
-export function AudioPlayer({ player, hasTracks }: AudioPlayerProps) {
+export function AudioPlayer({ player, hasTracks, view, isMainView }: AudioPlayerProps) {
   const { state, track, position, selectAdjacent, stop, reportEmbedFailure } = player;
+  const hasTrack = track !== null;
   const embedOpen = isEmbedOpen(player);
   const canStop =
     embedOpen ||
@@ -97,14 +113,22 @@ export function AudioPlayer({ player, hasTracks }: AudioPlayerProps) {
             icon="previous"
             label="Anterior"
             disabled={!hasTracks}
+            hasTrack={hasTrack}
             onActivate={() => selectAdjacent(-1)}
           />
-          <Control {...mainControl(player)} wide />
-          <Control icon="stop" label="Detener" disabled={!canStop} onActivate={stop} />
+          <Control {...mainControl(player)} hasTrack={hasTrack} wide />
+          <Control
+            icon="stop"
+            label="Detener"
+            disabled={!canStop}
+            hasTrack={hasTrack}
+            onActivate={stop}
+          />
           <Control
             icon="next"
             label="Siguiente"
             disabled={!hasTracks}
+            hasTrack={hasTrack}
             onActivate={() => selectAdjacent(1)}
           />
         </div>
@@ -117,7 +141,7 @@ export function AudioPlayer({ player, hasTracks }: AudioPlayerProps) {
         {/* Con preview, el control principal reproduce: el embed va aparte. */}
         {track?.audio.previewUrl && (
           <div className={styles.secondary}>
-            <Control {...embedControl(player)} wide />
+            <Control {...embedControl(player)} hasTrack={hasTrack} wide />
           </div>
         )}
         {track && (
@@ -137,6 +161,8 @@ export function AudioPlayer({ player, hasTracks }: AudioPlayerProps) {
             key={embedUrl}
             url={embedUrl}
             title={track.title}
+            view={view}
+            isMainView={isMainView}
             onFailure={reportEmbedFailure}
           />
         )}

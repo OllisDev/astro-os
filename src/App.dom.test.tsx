@@ -111,7 +111,7 @@ describe('Escritorio y carpetas', () => {
     press('Escape');
   });
 
-  test('todos los controles son enfocables y siguen el orden visual', () => {
+  test('los controles siguen el orden visual y solo están desactivados los que exigen una pista', () => {
     const buttons = [...container.querySelectorAll('button')];
     expect(
       buttons.map((element) => element.getAttribute('aria-label') ?? element.textContent),
@@ -127,7 +127,10 @@ describe('Escritorio y carpetas', () => {
     ]);
     for (const element of buttons) {
       expect(element.tabIndex).toBe(0);
-      expect(element.disabled).toBe(false);
+      const needsTrack = ['Reproducir', 'Detener'].includes(
+        element.getAttribute('aria-label') ?? '',
+      );
+      expect(element.disabled).toBe(needsTrack);
     }
   });
 
@@ -136,6 +139,16 @@ describe('Escritorio y carpetas', () => {
     expect(windowTitle()).toBe('Documentos');
     expect(document.activeElement).toBe(button('Cerrar (Esc)'));
     expect(button('Documentos').getAttribute('aria-expanded')).toBe('true');
+  });
+
+  test('LEEME.TXT conserva el aviso de homenaje y enlaza el repositorio', () => {
+    activate('Documentos');
+    const readme = container.querySelector('details')!;
+    expect(readme.textContent).toContain('homenaje no oficial');
+    expect(readme.textContent).toContain('SDD');
+    expect([...readme.querySelectorAll('a')].map((link) => link.href)).toEqual([
+      'https://github.com/OllisDev/astro-os',
+    ]);
   });
 
   test.each([

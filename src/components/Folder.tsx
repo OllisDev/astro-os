@@ -18,7 +18,18 @@ export function Folder({ folder, onClose }: FolderProps) {
             <li key={item.name}>
               <details>
                 <summary>{item.name}</summary>
-                <p>{item.content}</p>
+                <div className={styles.content}>
+                  {item.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {item.links?.map(({ label, url }) => (
+                    <p key={url}>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {label}
+                      </a>
+                    </p>
+                  ))}
+                </div>
               </details>
             </li>
           ))}

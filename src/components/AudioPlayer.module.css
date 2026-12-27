@@ -29,10 +29,16 @@
 }
 
 .control[aria-disabled="true"] {
-  border-color: transparent;
+  border-style: dashed;
+  border-color: var(--crt-border);
   background: transparent;
   color: var(--crt-text-soft);
   cursor: not-allowed;
+}
+
+/* Sin pista: no es una pausa ni un paro, es que aún no hay nada que controlar. */
+.control:disabled {
+  opacity: 0.5;
 }
 
 .time {
@@ -47,6 +53,16 @@
   padding: 0.25rem;
   border: 1px solid var(--crt-border);
   background: var(--crt-surface);
+}
+
+/* En otra vista cede el protagonismo, y lo recupera al señalarlo o usarlo. */
+.frame[data-discreet="true"] {
+  border-color: transparent;
+  background: none;
+}
+
+.frame[data-discreet="true"]:not(:hover, :focus-within) {
+  opacity: 0.5;
 }
 
 /* El embed no declara tema oscuro: sin esto se pintaría un fondo blanco. */

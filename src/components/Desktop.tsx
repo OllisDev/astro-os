@@ -117,7 +117,12 @@ export function Desktop({ tracks, cleanMode, onToggleCleanMode }: DesktopProps) 
           total={tracks?.length ?? 0}
           state={player.state}
         />
-        <AudioPlayer player={player} hasTracks={tracks !== null} />
+        <AudioPlayer
+          player={player}
+          hasTracks={tracks !== null}
+          view={openId}
+          isMainView={openId === MAP.id}
+        />
       </aside>
 
       <footer className={styles.taskbar} aria-label="Barra de tareas">

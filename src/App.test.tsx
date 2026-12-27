@@ -40,7 +40,7 @@ describe('Desktop', () => {
     );
     const launchers = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     expect(launchers.includes('aria-disabled="true"')).toBe(disabled);
-    expect(html).not.toMatch(/<button[^>]* disabled/);
+    expect(launchers).not.toMatch(/<button[^>]* disabled/);
   });
 });
 

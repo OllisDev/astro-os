@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./AudioPlayer.module.css";
 
 /** Amplio a propósito: el embed es pesado y una conexión lenta no es un fallo. */
@@ -9,6 +9,8 @@ const EMBED_FAILED = "El embed oficial no responde. Usa el enlace externo.";
 interface OfficialEmbedProps {
   url: string;
   title: string;
+  view: string | null;
+  isMainView: boolean;
   onFailure: (reason: string) => void;
 }
 
@@ -17,8 +19,11 @@ interface OfficialEmbedProps {
  * espera al mensaje que envía cuando de verdad ha arrancado. Ese mensaje solo
  * descarta el fallo: nunca inicia la reproducción.
  */
-export function OfficialEmbed({ url, title, onFailure }: OfficialEmbedProps) {
+export function OfficialEmbed({ url, title, view, isMainView, onFailure }: OfficialEmbedProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
+  // Se atenúa al pasar a otra vista. No se desmonta: cortaría la música.
+  const [openedIn] = useState(view);
+  const discreet = !isMainView && view !== openedIn;
 
   useEffect(() => {
     const timeout = window.setTimeout(() => onFailure(EMBED_FAILED), EMBED_TIMEOUT_MS);
@@ -33,7 +38,7 @@ export function OfficialEmbed({ url, title, onFailure }: OfficialEmbedProps) {
   }, [onFailure]);
 
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-discreet={discreet}>
       <iframe
         ref={frameRef}
         className={styles.embed}

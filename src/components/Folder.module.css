@@ -28,8 +28,19 @@
   z-index: 1;
 }
 
-.items p {
-  margin: 0;
+.content {
   padding: 0.5rem 1rem 1rem 2.25rem;
   color: var(--crt-text-soft);
+}
+
+.content p {
+  margin: 0;
+}
+
+.content p + p {
+  margin-top: 0.75rem;
+}
+
+.content a {
+  color: var(--crt-text);
 }

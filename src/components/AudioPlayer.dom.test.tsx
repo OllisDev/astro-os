@@ -328,7 +328,63 @@ describe("con preview", () => {
   });
 });
 
+describe("embed al cambiar de vista", () => {
+  const open = (name: string) =>
+    act(() =>
+      [...container.querySelectorAll("button")]
+        .find((element) => element.textContent === name)!
+        .click(),
+    );
+  const discreet = () => iframe()!.parentElement!.dataset.discreet === "true";
+
+  test("se atenúa fuera del mapa sin recargarse y se recupera al volver", () => {
+    render();
+    open("Mapa Orbital 2D");
+    openTrack(3);
+    activate("Ver embed");
+    const frame = iframe();
+    expect(discreet()).toBe(false);
+    for (const leave of ["Documentos", "Papelera", "Cerrar (Esc)"]) {
+      open(leave);
+      expect(discreet(), leave).toBe(true);
+    }
+    open("Mapa Orbital 2D");
+    expect(discreet()).toBe(false);
+    expect(iframe()).toBe(frame);
+  });
+
+  test("abierto en una carpeta se ve normal ahí y en el mapa", () => {
+    render();
+    openTrack(3);
+    open("Documentos");
+    activate("Ver embed");
+    expect(discreet()).toBe(false);
+    open("Mapa Orbital 2D");
+    expect(discreet()).toBe(false);
+    open("Papelera");
+    expect(discreet()).toBe(true);
+  });
+});
+
 describe("controles", () => {
+  const isNativelyDisabled = (name: string) => control(name).disabled;
+
+  test("disabled solo se usa sin pista: con ella el foco no debe perderse", () => {
+    render();
+    expect(["Anterior", "Reproducir", "Detener", "Siguiente"].map(isNativelyDisabled)).toEqual([
+      false,
+      true,
+      true,
+      false,
+    ]);
+    openTrack(3);
+    activate("Ver embed");
+    activate("Detener");
+    expect(isDisabled("Detener")).toBe(true);
+    expect(isNativelyDisabled("Detener")).toBe(false);
+    expect(document.activeElement).toBe(control("Detener"));
+  });
+
   test("sin pista solo se puede avanzar o retroceder", () => {
     render();
     expect(["Anterior", "Reproducir", "Detener", "Siguiente"].map(isDisabled)).toEqual([
