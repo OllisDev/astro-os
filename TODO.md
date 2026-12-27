@@ -43,7 +43,7 @@ Regla: completar **una tarea a la vez** y marcar `[x]` solo tras verificar su cr
 
 ## Hito 5 — Runtime WSL2 + Docker Compose y cierre de portfolio
 
-- [ ] **5.1** Crear `Dockerfile` multi-stage (`node` -> `nginx:alpine`), `nginx.conf` (`try_files` SPA) y `compose.yaml` exponiendo `8080:80` desde ruta Linux en WSL2.
-- [ ] **5.2** Ejecutar auditoría de `reviewer` sobre `git diff` (accesibilidad, contraste CRT, sin `requestAnimationFrame` duplicados, contratos intactos).
-- [ ] **5.3** Redactar `README.md` con arquitectura, aviso de homenaje no oficial, limitaciones de _embeds_ y comandos de arranque/verificación.
+- [x] **5.1** Crear `Dockerfile` multi-stage (`node` -> `nginx:alpine`), `nginx.conf` (`try_files` SPA) y `compose.yaml` exponiendo `8080:80` desde ruta Linux en WSL2.
+- [x] **5.2** Ejecutar auditoría de `reviewer` sobre `git diff` (accesibilidad, contraste CRT, sin `requestAnimationFrame` duplicados, contratos intactos).
+- [x] **5.3** Redactar `README.md` con arquitectura, aviso de homenaje no oficial, limitaciones de _embeds_ y comandos de arranque/verificación.
 - **Criterio de verificación del Hito 5:** `npm run typecheck && npm run test && npm run build` en verde, `docker compose up --build -d` levantado y `curl -I http://localhost:8080` devolviendo `200 OK`.

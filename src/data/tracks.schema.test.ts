@@ -80,6 +80,12 @@ describe("campos obligatorios y tipos", () => {
   });
 });
 
+test("previewUrl acepta una URL", () => {
+  const previewUrl = "https://example.com/preview";
+  const [track] = loadTracksCatalog(withFirstAudio({ previewUrl }));
+  expect(track?.audio.previewUrl).toBe(previewUrl);
+});
+
 describe("previewUrl null", () => {
   const externalLinks = [
     { provider: "youtube", url: "https://www.youtube.com/watch?v=ejemplo" },
