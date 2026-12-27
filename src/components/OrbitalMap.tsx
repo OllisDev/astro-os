@@ -10,6 +10,7 @@ import {
 import type { Track } from "../data/tracks.schema";
 import { REDUCED_MOTION, useMediaQuery } from "../useMediaQuery";
 import { formatOrder } from "./format";
+import { placeLabel, type LabelSide } from "./labelPlacement";
 import styles from "./OrbitalMap.module.css";
 
 /** Las órbitas se achatan sobre un eje para verse en perspectiva. */
@@ -100,24 +101,35 @@ export function OrbitalMap({ tracks, selectedId, onSelect, cleanMode }: OrbitalM
 
   // Las posiciones se escriben en el DOM: animar no vuelve a renderizar React.
   const placePlanets = useCallback(() => {
-    const points = tracks.map(({ id, orbit }, i) => {
+    const planets = tracks.map(({ orbit }, i) => {
       const angle = angleAt(orbit, secondsRef.current);
       const x = orbit.radius * scaleX * Math.cos(angle);
       const y = orbit.radius * scaleY * Math.sin(angle);
       planetsRef.current[i]?.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
 
-      const label = labelsRef.current.get(id);
-      if (label) {
-        // Hacia fuera, donde hay más hueco, salvo que se salga del mapa.
-        const outward = y < 0 ? -1 : 1;
-        const fits = Math.abs(y) + LABEL_GAP + labelHeight <= halfHeight;
-        const labelY = y + (fits ? outward : -outward) * (LABEL_GAP + labelHeight / 2);
-        const limit = halfWidth - Number(label.dataset.width) / 2 - 2;
-        const labelX = Math.max(-limit, Math.min(limit, x));
-        label.setAttribute("transform", `translate(${labelX.toFixed(2)} ${labelY.toFixed(2)})`);
-      }
-      return `${x.toFixed(2)},${y.toFixed(2)}`;
+      return { x, y };
     });
+
+    for (const [id, label] of labelsRef.current) {
+      const index = tracks.findIndex((track) => track.id === id);
+      const position = placeLabel({
+        planet: planets[index]!,
+        others: planets.filter((_, i) => i !== index),
+        planetRadius: PLANET_RADIUS,
+        width: Number(label.dataset.width),
+        height: labelHeight,
+        gap: LABEL_GAP,
+        bounds: { x: halfWidth - 2, y: halfHeight - 2 },
+        current: label.dataset.side as LabelSide | undefined,
+      });
+      label.dataset.side = position.side;
+      label.setAttribute(
+        "transform",
+        `translate(${position.x.toFixed(2)} ${position.y.toFixed(2)})`,
+      );
+    }
+
+    const points = planets.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`);
     routeRef.current?.setAttribute("points", points.join(" "));
     // Tramos que unen la pista activa con la anterior y la siguiente.
     const active =
